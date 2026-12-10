@@ -395,7 +395,7 @@ async signIn(e,p){const c=await F.signInWithEmailAndPassword(auth,e,p),tk=await 
 reset:e=>F.sendPasswordResetEmail(auth,e),
 out:()=>F.signOut(auth),
 async loadProfile(u){try{const d=await F.getDoc(F.doc(db,"users",u.uid));if(d.exists())u.phone=d.data().phone||u.phone}catch(e){}},async userDoc(uid){const d=await F.getDoc(F.doc(db,"users",uid));return d.exists()?d.data():null},
-sendOtp:u=>FBK.call("sendOtp"),
+sendOtp:async u=>await otpPost({action:"send",email:u.email,name:u.name||u.email}),
 async verifyOtp(u,code){await FBK.call("verifyOtp",{code});await auth.currentUser.getIdToken(true);let ph="";try{ph=localStorage.getItem("n_pph")||""}catch(x){}try{await F.setDoc(F.doc(db,"users",u.uid),{name:u.name,email:u.email,phone:ph,since:String(u.since)},{merge:true})}catch(x){}return{...u,otp:true,phone:ph}},
 async role(u){const rd=await F.getDoc(F.doc(db,"roles",u.uid)),iv=await F.getDoc(F.doc(db,"invites",u.email)),I=iv.exists()?iv.data():null,r=rd.exists()?rd.data().role:"customer";if((r==="owner"||r==="staff")&&I&&I.role===r)return{role:r,perms:I.perms||{},name:I.name};return{role:"customer",perms:{},pending:I&&I.role}},
 async claim(u,role,code){if(role==="owner"&&!(await this.checkOwner(code)))throw new Error("bad code");await F.setDoc(F.doc(db,"roles",u.uid),{role},{merge:true});},
@@ -410,9 +410,10 @@ const BK=FBON?FBK:LB;
 
 async function otpPost(payload) {
   const res = await fetch(OTP_URL, {
-    method: "POST",
-    body: JSON.stringify(payload)
-  });
+  method: "POST",
+  headers: { "Content-Type": "text/plain" },
+  body: JSON.stringify(payload)
+});
   const data = await res.json();
   if (!data || !data.ok) {
     throw new Error((data && data.error) || "OTP failed");
