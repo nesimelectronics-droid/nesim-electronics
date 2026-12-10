@@ -341,7 +341,7 @@ function bAdd(i,c){(BN[i].bl=BN[i].bl||[]).push({k:c});adm()}
 function bMv(i,j){const a=BN[i].bl;if(j>0){[a[j-1],a[j]]=[a[j],a[j-1]];adm()}}
 function bRm(i,j){const k=BN[i].bl[j];if(k.id)mdel(k.id);BN[i].bl.splice(j,1);sv("n_b",BN);adm()}
 let ut=0;setInterval(()=>{if(tab!=="home"||BN.length<2||Date.now()-ut<7000)return;const b=$("ban");if(!b)return;const n=(Math.round(b.scrollLeft/b.clientWidth)+1)%BN.length;b.scrollTo({left:n*b.clientWidth,behavior:"smooth"})},4500);
-let PU=null,U=null,ROLE="guest",PERM={},PEND=null,STAFF=[],PREV={},unsub=[],db,auth,fnc,F={},am="in";
+let PU=null,U=null,ROLE="guest",PERM={},PEND=null,STAFF=[],unsub=[],db,auth,fnc,F={},am="in";
 const can=p=>ROLE==="owner"||(ROLE==="staff"&&!!PERM[p]);
 const em=e=>String(e).trim().toLowerCase();
 function aerr(e){const c=e&&e.code||"";const m={"auth/email-already-in-use":"e1","auth/invalid-credential":"e2","auth/wrong-password":"e2","auth/user-not-found":"e2","auth/weak-password":"e3","auth/invalid-email":"e4","permission-denied":"e5","bad-code":"wrong","bad-otp":"wrong","functions/resource-exhausted":"tries","functions/permission-denied":"wrong","functions/invalid-argument":"wrong"}[c];return m?t(m):t("e6")+(e&&e.message?" ("+e.message+")":"")}
