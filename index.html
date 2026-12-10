@@ -131,6 +131,7 @@ const ld=(k,d)=>{if(FBON&&(FCOL[k]||k==="n_f"))return[];try{return JSON.parse(lo
 const sv=(k,v)=>{if(k==="n_f"&&!FBON){try{localStorage.setItem("n_f_"+(U?U.uid:"x"),JSON.stringify(v))}catch(e){}return}if(FBON&&(FCOL[k]||k==="n_f"))return fsync(k,v);try{localStorage.setItem(k,JSON.stringify(v))}catch(e){alert("Storage full")}};
 try{const th=localStorage.getItem("n_th");if(th)document.documentElement.dataset.th=th}catch(e){}
 let L=ld("n_l","am"),tab="home",cat="all",q="",maxP=0,minP=0,sort=0,cdf="all",brf="all",rs=5,cart=[],bi=0,qty;
+  if(typeof PREV==="undefined")var PREV={};
 let P=ld("n_p",[
 {id:1,n:"iPhone 15 Pro 256GB",ty:"phone",pr:142000,im:[25,200,320],sp:"6.1” OLED · A17 Pro · 48MP · 256GB"},
 {id:2,n:"Samsung Galaxy S24 Ultra",ty:"phone",pr:158000,im:[210,30,280],sp:"6.8” AMOLED · 12GB RAM · 200MP · 512GB"},
