@@ -426,11 +426,14 @@ if (typeof FBK !== "undefined") {
     return await otpPost({ action: "send", email });
   };
   FBK.verifyOtp = async function (u, code) {
-    const email = u && u.email ? u.email : "";
-    await otpPost({ action: "verify", email, code });
-    if (u && typeof u === "object") u.otp = true;
-    return u;
-  };
+let email = "";
+if (u && typeof u === "object" && u.email) email = u.email;
+else if (typeof u === "string") email = u;
+else if (typeof PU !== "undefined" && PU && PU.email) email = PU.email;
+await otpPost({ action: "verify", email, code });
+if (u && typeof u === "object") u.otp = true;
+return u;
+};
 }
 // ---- auth UI
 const gsd=()=>{try{return sessionStorage.getItem("n_g")}catch(e){}},gss=()=>{try{sessionStorage.setItem("n_g","1")}catch(e){}};
