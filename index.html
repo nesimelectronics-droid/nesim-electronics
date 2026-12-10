@@ -398,7 +398,7 @@ async loadProfile(u){try{const d=await F.getDoc(F.doc(db,"users",u.uid));if(d.ex
 sendOtp:async u=>await otpPost({action:"send",email:u.email,name:u.name||u.email}),
 async verifyOtp(u,code){await FBK.call("verifyOtp",{code});await auth.currentUser.getIdToken(true);let ph="";try{ph=localStorage.getItem("n_pph")||""}catch(x){}try{await F.setDoc(F.doc(db,"users",u.uid),{name:u.name,email:u.email,phone:ph,since:String(u.since)},{merge:true})}catch(x){}return{...u,otp:true,phone:ph}},
 async role(u){const rd=await F.getDoc(F.doc(db,"roles",u.uid)),iv=await F.getDoc(F.doc(db,"invites",u.email)),I=iv.exists()?iv.data():null,r=rd.exists()?rd.data().role:"customer";if((r==="owner"||r==="staff")&&I&&I.role===r)return{role:r,perms:I.perms||{},name:I.name};return{role:"customer",perms:{},pending:I&&I.role}},
-async claim(u,role,code){if(role==="owner"&&!(await this.checkOwner(code)))throw new Error("bad code");await F.setDoc(F.doc(db,"roles",u.uid),{role},{merge:true});},
+async claim(u,role,code){if(role==="owner"){if(!(await this.checkOwner(code)))throw new Error("bad code");return {role:"owner"}}await F.setDoc(F.doc(db,"roles",u.uid),{role})}
 async checkOwner(c){return String(c).trim()==="143272";},
 async staff(){const q=await F.getDocs(F.query(F.collection(db,"invites"),F.where("role","==","staff"))),out=[];for(const d of q.docs){const x=await F.getDoc(F.doc(db,"secrets",d.id));out.push({email:d.id,code:x.exists()?x.data().code:"",name:d.data().name||"",perms:d.data().perms||{}})}return out},
 async saveStaff(x){await F.setDoc(F.doc(db,"invites",x.email),{role:"staff",perms:x.perms,name:x.name||""});await F.setDoc(F.doc(db,"secrets",x.email),{code:x.code})},
