@@ -406,6 +406,32 @@ async userByEmail(e){const q=await F.getDocs(F.query(F.collection(db,"users"),F.
 async delStaff(e){await F.deleteDoc(F.doc(db,"invites",e));await F.deleteDoc(F.doc(db,"secrets",e))},
 async setOwnerCode(c){await F.setDoc(F.doc(db,"secrets",U.email),{code:c})}};
 const BK=FBON?FBK:LB;
+  const OTP_URL = "https://script.google.com/macros/s/AKfycbzp6dMf1MzRAI3Fj0QZp9DGP24OjzUbr9KKkRwlkDU11YKIQFaE0ylqTao558mjIDff/exec";
+
+async function otpPost(payload) {
+  const res = await fetch(OTP_URL, {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  if (!data || !data.ok) {
+    throw new Error((data && data.error) || "OTP failed");
+  }
+  return data;
+}
+
+if (typeof FBK !== "undefined") {
+  FBK.sendOtp = async function (u) {
+    const email = u && u.email ? u.email : "";
+    return await otpPost({ action: "send", email });
+  };
+  FBK.verifyOtp = async function (u, code) {
+    const email = u && u.email ? u.email : "";
+    await otpPost({ action: "verify", email, code });
+    if (u && typeof u === "object") u.otp = true;
+    return u;
+  };
+}
 // ---- auth UI
 const gsd=()=>{try{return sessionStorage.getItem("n_g")}catch(e){}},gss=()=>{try{sessionStorage.setItem("n_g","1")}catch(e){}};
 const lgo=(b,f)=>`<svg width="56" height="56" viewBox="0 0 40 40"><rect width="40" height="40" rx="11" fill="${b}"/><path d="M12 29V11l16 18V11" stroke="${f}" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="9" r="2.4" fill="${f}"/></svg>`;
