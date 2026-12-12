@@ -119,6 +119,8 @@ html{scrollbar-width:none;overscroll-behavior-y:contain}*::-webkit-scrollbar{dis
 .tgbox{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:600}.tgbox svg{color:#2AABEE}
 .sw{display:flex;gap:10px;margin:2px 0 6px}.swb{width:34px;height:34px;border-radius:50%;border:2px solid var(--line)}.swb.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--acc)}
 .stats.s2{grid-template-columns:repeat(2,1fr)}.stats>div{cursor:pointer}
+nav{transition:transform .3s ease}
+nav.hid{transform:translateY(160%)}
 .hero{padding-top:58px}
 .hero .av{margin:0 auto 12px}
 .hero+.card{margin-top:18px}
@@ -490,7 +492,7 @@ function admC(){return`<div class="card"><b>${t("ocode")}</b><div class="f"><inp
 async function saveC(){const o=$("oc0").value.trim(),c=$("oc").value.trim();if(!/^\d{6}$/.test(c))return alert(t("code6"));try{if(!(await BK.checkOwner(o)))return alert(t("wrong"));await BK.setOwnerCode(c);$("oc0").value=$("oc").value="";alert(t("saved"))}catch(x){fe(x)}}
 let OUx=0;
 let OU=false,SU=false;
-const bkey=()=>"n_bio_"+(U&&U.uid); let OWP=0;let OCC=null;let HID=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){HID=Date.now()}else if(HID&&Date.now()-HID>60000&&(OU||SU)){OU=false;SU=false;if(tab==="dash"){tab="me";draw()}}});
+const bkey=()=>"n_bio_"+(U&&U.uid); {let ly=0,tk=0;const nv=document.querySelector("nav");addEventListener("scroll",()=>{if(tk)return;tk=1;requestAnimationFrame(()=>{tk=0;const y=Math.max(0,scrollY),d=y-ly;if(Math.abs(d)<8&&y>0)return;ly=y;nv.classList.toggle("hid",d>0&&y>90)})},{passive:true})} let OWP=0;let OCC=null;let HID=0;document.addEventListener("visibilitychange",()=>{if(document.hidden){HID=Date.now()}else if(HID&&Date.now()-HID>60000&&(OU||SU)){OU=false;SU=false;if(tab==="dash"){tab="me";draw()}}});
 function lockOv(){BK.checkOwner("");ovr(`<h2 style="margin-top:0">${t("owner")}</h2><div class="f"><input id="lc" type="password" inputmode="numeric" maxlength="6" placeholder="${t("code6")}" style="text-align:center;font-size:22px;letter-spacing:8px"></div><div id="ler" class="st" style="min-height:22px"></div><button class="btn" onclick="unlockC()">${t("login")}</button>${window.PublicKeyCredential?`<button class="btn o" style="margin-top:10px;display:flex;gap:8px;justify-content:center;align-items:center" onclick="unlockB()">${IC.fp} ${localStorage.getItem(bkey())?t("bio"):t("bioset")}</button>`:""}`,1)}
 function openDash(){if(OWP&&ROLE!=="owner"){ROLE="owner";A=1;PERM={};listen()}OU=true;ovr();tab="dash";draw();scrollTo(0,0)}
 async function unlockC(){try{if(!(await BK.checkOwner($("lc").value.trim())))return $("ler").textContent=t("wrong");openDash()}catch(e){fe(e)}}
